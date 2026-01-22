@@ -1,0 +1,152 @@
+.liquidChrome-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2a 50%, #0a0a1a 100%);
+  overflow: hidden;
+  border: none;
+  margin: 0;
+  padding: 0;
+  isolation: isolate;
+}
+
+.liquidChrome-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.liquidChrome-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: crosshair;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.liquidChrome-container:hover canvas {
+  opacity: 0.95;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .liquidChrome-container {
+    min-height: 200px;
+  }
+  
+  .liquidChrome-container canvas {
+    cursor: default;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .liquidChrome-container {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .liquidChrome-container {
+    animation: none;
+  }
+  
+  .liquidChrome-container::before {
+    animation: none;
+  }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+  .liquidChrome-container {
+    background: linear-gradient(135deg, #050510 0%, #0f0f1a 50%, #050510 100%);
+  }
+}
+
+/* Print styles */
+@media print {
+  .liquidChrome-container {
+    background: white !important;
+    min-height: 200px;
+  }
+  
+  .liquidChrome-container::before {
+    display: none;
+  }
+}
+
+/* Accessibility focus styles */
+.liquidChrome-container:focus {
+  outline: 2px solid #4d90fe;
+  outline-offset: 2px;
+}
+
+.liquidChrome-container:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Loading state */
+.liquidChrome-container.loading {
+  background: linear-gradient(90deg, #0a0a1a 0%, #1a1a2a 50%, #0a0a1a 100%);
+  background-size: 200% 100%;
+  animation: loading-shimmer 2s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Performance optimizations */
+.liquidChrome-container.will-change {
+  will-change: transform;
+}
+
+/* Container variations */
+.liquidChrome-container.compact {
+  min-height: 150px;
+  border-radius: 8px;
+}
+
+.liquidChrome-container.rounded {
+  border-radius: 16px;
+}
+
+.liquidChrome-container.bordered {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Error state */
+.liquidChrome-container.error {
+  background: linear-gradient(135deg, #1a0a0a 0%, #2a1a1a 50%, #1a0a0a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff6b6b;
+  font-family: system-ui, sans-serif;
+}
+
+.liquidChrome-container.error::after {
+  content: "Unable to load Liquid Chrome effect";
+  text-align: center;
+  padding: 20px;
+}
